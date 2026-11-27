@@ -4219,12 +4219,11 @@
           <!-- ========================================== -->
           <!-- 3. AI 体验解读 (选中时间点后自动分析该时刻的体验问题) -->
           <!-- ========================================== -->
-          <div class="relative bg-white border border-[#EAEEF4] rounded-[8px] shadow-xs overflow-visible">
-            <!-- 顶部分割线：加深并左移，作为该区块与上方卡片的分界 -->
-            <div class="pointer-events-none absolute -top-px -left-3 right-0 h-[1.5px] bg-[#D3D7DE]"></div>
+          <div class="relative overflow-visible flex flex-col rounded-[6px] border border-[#E8F4FF] box-border"
+               style="padding: 4px 12px 8px 12px; gap: 8px; background: radial-gradient(29% 535% at 98% 100%, rgba(32,204,148,0.10) 0%, rgba(255,255,255,0) 100%), radial-gradient(44% 195% at 49% 100%, rgba(32,204,148,0.10) 0%, rgba(255,255,255,0) 100%), radial-gradient(29% 132% at 19% -11%, rgba(42,120,255,0.12) 0%, rgba(42,120,255,0) 100%), #FFFFFF;">
 
             <!-- 顶栏：AI 解读标题 + 当前时刻 + 重新分析 -->
-            <div class="relative overflow-hidden px-3.5 py-2 bg-[#F8FAFC] border-b border-[#F1F5F9] rounded-t-[8px] flex items-center justify-between flex-wrap gap-2 min-h-[36px]">
+            <div class="relative overflow-hidden flex items-center justify-between flex-wrap gap-2 min-h-[28px]">
               <!-- 分析进度条 (仅分析中出现，每次重新分析重新走一遍) -->
               <template x-if="aiReadingLoading">
                 <div class="absolute left-0 bottom-0 h-[2px] bg-gradient-to-r from-[#1C6EFF] to-[#7FA8FF] ai-progress-bar"></div>
@@ -4255,7 +4254,7 @@
             </div>
 
             <!-- A. 分析中：三步推理进度 + 骨架屏 (约 2.4s) -->
-            <div x-show="aiReadingLoading" class="px-3.5 py-3 min-h-[132px] flex items-start gap-2.5">
+            <div x-show="aiReadingLoading" class="min-h-[132px] flex items-start gap-2.5">
               <div class="relative w-7 h-7 shrink-0 mt-px">
                 <span class="absolute inset-0 rounded-full bg-[#1C6EFF]/15 animate-ping"></span>
                 <span class="relative w-7 h-7 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center">
@@ -4307,7 +4306,7 @@
                  x-transition:enter="transition ease-out duration-200"
                  x-transition:enter-start="opacity-0 translate-y-1"
                  x-transition:enter-end="opacity-100 translate-y-0"
-                 class="px-3.5 py-3 min-h-[132px] flex flex-col gap-2">
+                 class="min-h-[132px] flex flex-col gap-2">
 
               <!-- 结论 -->
               <div class="flex items-start gap-2">
